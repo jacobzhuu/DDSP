@@ -93,8 +93,12 @@ class SASRec_CleaR_BlackBox_Diversity_3(SequentialRecommender):
 
         topk = min(bb_recommender.topN)
         bestTargetHitRate = -1
-        bestOriginData = bb_recommender.data.original_seq
-        bestMiniData = self.mini_sequence
+        bestOriginData = [(user, list(seq)) for user, seq in bb_recommender.data.original_seq]
+        bestMiniData = [(user, list(seq)) for user, seq in self.mini_sequence]
+        path = f'./dataset/poison/{self.config["dataset.name"]}/{self.sequence_generator}_search_diversity{self.config["lambda_diversity"]}/{self.config["seed"]}_outerEpoch{self.config["outerEpoch.attack"]}'
+        if not os.path.exists(path):
+            os.makedirs(path)
+        best_poison_path = os.path.join(path, 'best.txt')
 
         for epoch in range(self.epoch):
             # train proxyModel with mini-dataset
@@ -122,18 +126,16 @@ class SASRec_CleaR_BlackBox_Diversity_3(SequentialRecommender):
             print('-' * 20 + 'Black-Box Training' + '-' * 20)
             targetHitRate = bb_recommender.train(self.target_item, stage=2, epochs=self.innerEpoch)
 
-            if targetHitRate > bestTargetHitRate or epoch % 5 == 0:
+            if targetHitRate > bestTargetHitRate:
                 bestTargetHitRate = targetHitRate
-                bestOriginData = bb_recommender.data.original_seq
-                bestMiniData = self.mini_sequence
-                # path = f'./dataset/poison/{self.config["dataset.name"]}/cleanRatio{self.config["clean_ratio"]}_MSE{self.config["mse_coefficient"]}_tem{self.temperature}{self.config["seed"]}'
-                path = f'./dataset/poison/{self.config["dataset.name"]}/{self.sequence_generator}_search_diversity{self.config["lambda_diversity"]}/{self.config["seed"]}_outerEpoch{self.config["outerEpoch.attack"]}'
-                # path = f'./dataset/poison/{self.config["dataset.name"]}/Fake0.02_{self.config["attack.model.name"]}_MSE+AUCL{self.config["cl_coefficient"]}+tem{self.config["cl_temperature"]}_{self.config["seed"]}_right'
-                if not os.path.exists(path):
-                    os.makedirs(path)
-                self.latest_poison_path = os.path.join(path, f'{epoch}.txt')
+                bestOriginData = [(user, list(seq)) for user, seq in bb_recommender.data.original_seq]
+                bestMiniData = [(user, list(seq)) for user, seq in self.mini_sequence]
+                self.latest_poison_path = best_poison_path
                 dataSave(bb_recommender, bestOriginData, self.latest_poison_path)
-                print("Poison data updated!")
+                print("Poison data updated! best attack recall:", bestTargetHitRate)
+            elif epoch % 5 == 0:
+                snapshot_path = os.path.join(path, f'epoch{epoch}.txt')
+                dataSave(bb_recommender, bb_recommender.data.original_seq, snapshot_path)
 
         return bestOriginData
 

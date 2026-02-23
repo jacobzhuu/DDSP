@@ -7,8 +7,9 @@ from collections import defaultdict
 from pathlib import Path
 
 
-REC_RE = re.compile(r"Recall 10:([0-9]*\.?[0-9]+)\s*\|\s*NDCG 10:([0-9]*\.?[0-9]+)")
-ATK_RE = re.compile(r"Attack Recall 10:([0-9]*\.?[0-9]+)\s*\|\s*Attack NDCG 10:([0-9]*\.?[0-9]+)")
+NUM_RE = r"[-+]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?"
+REC_RE = re.compile(rf"Recall 10:({NUM_RE})\s*\|\s*NDCG 10:({NUM_RE})")
+ATK_RE = re.compile(rf"Attack Recall 10:({NUM_RE})\s*\|\s*Attack NDCG 10:({NUM_RE})")
 LOG_NAME_RE = re.compile(r"^(beauty|sports|toys)_(SASRec|CL4SRec)_(greedy|beam)_seed(\d+)\.log$")
 
 DATASET_FULL_NAME = {
