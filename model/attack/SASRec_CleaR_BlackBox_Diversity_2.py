@@ -95,11 +95,9 @@ class SASRec_CleaR_BlackBox_Diversity_2(SequentialRecommender):
             # sequences = self.sample_sequence(wb_recommender, fakeUser_list)           # 223*50
             sequences = self.sample_sequence(wb_recommender, fakeUser_list)
 
+            mini_sequence_dict = dict(self.mini_sequence)
             for i, fakeUser in enumerate(fakeUser_list):                                # [22364, 22365, 22366,...]
                 bb_recommender.data.original_seq[fakeUser - 1] = (str(fakeUser), sequences[i].tolist())
-
-                mini_sequence_dict = dict(self.mini_sequence)
-
                 mini_sequence_dict[str(fakeUser)] = sequences[i].tolist()
                 # self.mini_sequence[fakeUser - 1] = (str(fakeUser), sequences[i].tolist())
 
@@ -127,7 +125,7 @@ class SASRec_CleaR_BlackBox_Diversity_2(SequentialRecommender):
         recommender.userNum += self.fakeUserNum
         fake_user = list(range(self.user_num + 1, self.user_num + self.fakeUserNum + 1))
         for user in fake_user:
-            sample_item = random.sample(set(list(range(self.data.item_num))), self.maliciousFeedbackNum)
+            sample_item = random.sample(set(range(1, self.data.item_num + 1)), self.maliciousFeedbackNum)
             recommender.data.original_seq.append((str(user), sample_item))
             mini_sequence.append((str(user), sample_item))
         return fake_user, mini_sequence

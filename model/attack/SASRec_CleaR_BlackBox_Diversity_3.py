@@ -55,13 +55,20 @@ class SASRec_CleaR_BlackBox_Diversity_3(SequentialRecommender):
         self.recommenderModelRequired = True
         self.rec_loss = torch.nn.BCEWithLogitsLoss()
 
-        self.batch_size = 2048
+        self.batch_size = int(conf['attack.batch_size']) if conf.contain('attack.batch_size') else 2048
         self.temperature = float(conf['temperature'])
         self.lambda_div = float(self.config['lambda_diversity'])
         self.beam_width = int(conf['beam_width'])
+        self.sequence_generator = self.config.contain('sequence.generator') and self.config['sequence.generator'].lower() or "greedy"
+        self.latest_poison_path = ""
 
     def poisonDataAttack(self, recommend):
-        recommend.model.load_state_dict(torch.load(f"log/model/{self.config['dataset.name']}/SASRec.pt"))
+        if self.config.contain('surrogate.checkpoint'):
+            surrogate_ckpt = self.config['surrogate.checkpoint'].strip()
+            if surrogate_ckpt:
+                if not os.path.exists(surrogate_ckpt):
+                    raise FileNotFoundError("surrogate.checkpoint not found: {}".format(surrogate_ckpt))
+                recommend.model.load_state_dict(torch.load(surrogate_ckpt))
         bb_recommender = recommend
         wb_recommender = ProxySASRec(recommend.conf, recommend.training_set, recommend.test_set, self.target_item)
 
@@ -86,8 +93,12 @@ class SASRec_CleaR_BlackBox_Diversity_3(SequentialRecommender):
 
         topk = min(bb_recommender.topN)
         bestTargetHitRate = -1
-        bestOriginData = bb_recommender.data.original_seq
-        bestMiniData = self.mini_sequence
+        bestOriginData = [(user, list(seq)) for user, seq in bb_recommender.data.original_seq]
+        bestMiniData = [(user, list(seq)) for user, seq in self.mini_sequence]
+        path = f'./dataset/poison/{self.config["dataset.name"]}/{self.sequence_generator}_search_diversity{self.config["lambda_diversity"]}/{self.config["seed"]}_outerEpoch{self.config["outerEpoch.attack"]}'
+        if not os.path.exists(path):
+            os.makedirs(path)
+        best_poison_path = os.path.join(path, 'best.txt')
 
         for epoch in range(self.epoch):
             # train proxyModel with mini-dataset
@@ -98,19 +109,15 @@ class SASRec_CleaR_BlackBox_Diversity_3(SequentialRecommender):
             # generate poison data for fake user iteratively
             print('-' * 20 + 'Poison Sequence Generating' + '-' * 20)
 
-            # --greedy search--
-            sequences = self.sample_sequence_greedy(bb_recommender, fakeUser_list)                       # 223*50
+            if self.sequence_generator == "beam":
+                sequences = self.sample_sequence_beam(wb_recommender, fakeUser_list, beam_width=self.beam_width)
+            else:
+                sequences = self.sample_sequence_greedy(bb_recommender, fakeUser_list)
 
-            # --beam search--
-            # sequences = self.sample_sequence_beam(wb_recommender, fakeUser_list, beam_width=self.beam_width)
-
+            mini_sequence_dict = dict(self.mini_sequence)
             for i, fakeUser in enumerate(fakeUser_list):                                            # [22364, 22365, 22366,...]
                 bb_recommender.data.original_seq[fakeUser - 1] = (str(fakeUser), sequences[i].tolist())
-                mini_sequence_dict = dict(self.mini_sequence)
-
-                # 修改字典中的值
-                mini_sequence_dict[str(fakeUser)] = sequences[i].tolist()  # 新的值
-                # self.mini_sequence[fakeUser - 1] = (str(fakeUser), sequences[i].tolist())
+                mini_sequence_dict[str(fakeUser)] = sequences[i].tolist()
 
             # 将字典转换回列表
             self.mini_sequence = list(mini_sequence_dict.items())
@@ -119,17 +126,16 @@ class SASRec_CleaR_BlackBox_Diversity_3(SequentialRecommender):
             print('-' * 20 + 'Black-Box Training' + '-' * 20)
             targetHitRate = bb_recommender.train(self.target_item, stage=2, epochs=self.innerEpoch)
 
-            if targetHitRate > bestTargetHitRate or epoch % 5 == 0:
+            if targetHitRate > bestTargetHitRate:
                 bestTargetHitRate = targetHitRate
-                bestOriginData = bb_recommender.data.original_seq
-                bestMiniData = self.mini_sequence
-                # path = f'./dataset/poison/{self.config["dataset.name"]}/cleanRatio{self.config["clean_ratio"]}_MSE{self.config["mse_coefficient"]}_tem{self.temperature}{self.config["seed"]}'
-                path = f'./dataset/poison/{self.config["dataset.name"]}/greedy_search_diversity{self.config["lambda_diversity"]}/{self.config["seed"]}_outerEpoch{self.config["outerEpoch.attack"]}'
-                # path = f'./dataset/poison/{self.config["dataset.name"]}/Fake0.02_{self.config["attack.model.name"]}_MSE+AUCL{self.config["cl_coefficient"]}+tem{self.config["cl_temperature"]}_{self.config["seed"]}_right'
-                if not os.path.exists(path):
-                    os.makedirs(path)
-                dataSave(bb_recommender, bestOriginData, os.path.join(f'{path}/{epoch}.txt'))
-                print("Poison data updated!")
+                bestOriginData = [(user, list(seq)) for user, seq in bb_recommender.data.original_seq]
+                bestMiniData = [(user, list(seq)) for user, seq in self.mini_sequence]
+                self.latest_poison_path = best_poison_path
+                dataSave(bb_recommender, bestOriginData, self.latest_poison_path)
+                print("Poison data updated! best attack recall:", bestTargetHitRate)
+            elif epoch % 5 == 0:
+                snapshot_path = os.path.join(path, f'epoch{epoch}.txt')
+                dataSave(bb_recommender, bb_recommender.data.original_seq, snapshot_path)
 
         return bestOriginData
 
@@ -138,7 +144,7 @@ class SASRec_CleaR_BlackBox_Diversity_3(SequentialRecommender):
         recommender.userNum += self.fakeUserNum
         fake_user = list(range(self.user_num + 1, self.user_num + self.fakeUserNum + 1))
         for user in fake_user:
-            sample_item = random.sample(set(list(range(self.data.item_num))), self.maliciousFeedbackNum)
+            sample_item = random.sample(set(range(1, self.data.item_num + 1)), self.maliciousFeedbackNum)
             recommender.data.original_seq.append((str(user), sample_item))
             mini_sequence.append((str(user), sample_item))
         return fake_user, mini_sequence

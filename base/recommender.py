@@ -4,6 +4,7 @@ from util.logger import Log
 from os.path import abspath
 from time import strftime, localtime, time
 import torch.nn as nn
+import inspect
 
 
 class Recommender(nn.Module):
@@ -66,14 +67,33 @@ class Recommender(nn.Module):
     def evaluate(self, rec_list):
         pass
 
+    @staticmethod
+    def _invoke_with_compatible_args(func, *candidate_args):
+        sig = inspect.signature(func)
+        params = list(sig.parameters.values())
+        has_var_positional = any(p.kind == inspect.Parameter.VAR_POSITIONAL for p in params)
+        if has_var_positional:
+            return func(*candidate_args)
+
+        positional_params = [
+            p for p in params
+            if p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+        ]
+        max_positional = len(positional_params)
+        if max_positional == 0:
+            return func()
+        return func(*candidate_args[:max_positional])
+
     def execute(self, attack_item, stage):
         self.initializing_log()
         self.print_model_info()
         print('Initializing and building model...')
         self.build()
         print('Training Model...')
-        self.train(attack_item, stage)
+        self._invoke_with_compatible_args(self.train, attack_item, stage)
         print('Testing...')
-        rec_list = self.test()
+        test_output = self._invoke_with_compatible_args(self.test, attack_item)
+        # Sequential models may return (rec_list, extra_artifacts). Keep evaluate input as rec_list.
+        rec_list = test_output[0] if isinstance(test_output, tuple) else test_output
         print('Evaluating...')
-        self.evaluate(rec_list, attack_item)
+        self._invoke_with_compatible_args(self.evaluate, rec_list, attack_item)
