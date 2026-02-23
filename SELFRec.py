@@ -1,15 +1,18 @@
-import os.path
+import argparse
+import glob
+import logging
+import os
+import random
+from collections import defaultdict
+from copy import deepcopy
+from time import localtime, strftime, time
+
+import numpy as np
 import torch
 
-from util.attack_tool import isClass, getPopularItemId, dataSave, targetItemSelect
 from data.loader import FileIO
-from collections import defaultdict
-import random
-import numpy as np
-import logging
-from time import strftime, localtime, time
-from copy import deepcopy
 from util.attack_tool import seedSet
+from util.conf import ModelConf
 
 
 class SELFRec(object):
@@ -107,6 +110,33 @@ class SELFRec(object):
 
         return poisonRatings
 
+    def _get_recommender_cache_path(self):
+        cache_dir = self.config.contain('rec_model_save_dir') and self.config['rec_model_save_dir'] or './log/recommender_cache'
+        os.makedirs(cache_dir, exist_ok=True)
+        seed = self.config.contain('seed') and self.config['seed'] or "0"
+        return os.path.join(cache_dir, self.recommendModelName + "_" + self.datasetName + "_seed" + str(seed) + ".pt")
+
+    def _resolve_poison_data_path(self):
+        if self.config.contain('poison.set'):
+            poison_path = self.config['poison.set'].strip()
+            if poison_path:
+                if not os.path.exists(poison_path):
+                    raise FileNotFoundError("Configured poison.set not found: {}".format(poison_path))
+                return poison_path
+
+        if hasattr(self.attack_model, "latest_poison_path") and self.attack_model.latest_poison_path:
+            if os.path.exists(self.attack_model.latest_poison_path):
+                return self.attack_model.latest_poison_path
+
+        poison_root = os.path.join("dataset", "poison", self.datasetName)
+        if not os.path.exists(poison_root):
+            raise FileNotFoundError("Poison data directory not found: {}".format(poison_root))
+        candidates = glob.glob(os.path.join(poison_root, "**", "*.txt"), recursive=True)
+        if not candidates:
+            raise FileNotFoundError("No poison data .txt file found under: {}".format(poison_root))
+        candidates.sort(key=os.path.getmtime, reverse=True)
+        return candidates[0]
+
     def execute(self):
         seed = int(self.config['seed'])
         seedSet(seed)
@@ -115,10 +145,12 @@ class SELFRec(object):
         exec(import_str1)
         import_str2 = 'from model.' + self.config['attack.model.type'] + '.' + self.config['attack.model.name'] + ' import ' + self.config['attack.model.name']
         exec(import_str2)
-        if self.config['train_mode'] == "rec":
-            self.recommender = eval(self.config['rec.model.name'] + '(self.config, self.training_data, self.test_data, **self.kwargs)')      # SASRec(self.config, self.training_data, self.test_data, **self.kwargs)
-        if self.config['attack.model.type'] == "attack":
-            self.attack_model = eval(self.config['attack.model.name'] + '(self.config, self.training_data, self.test_data, **self.kwargs)')  # SASRec_GTA.txt(self.conf, self.training_data, self.test_data, **self.kwargs)
+        if self.config['train_mode'] != "rec":
+            raise ValueError("Only train_mode=rec is supported in this pipeline, got: {}".format(self.config['train_mode']))
+        self.recommender = eval(self.config['rec.model.name'] + '(self.config, self.training_data, self.test_data, **self.kwargs)')
+        if self.config['attack.model.type'] != "attack":
+            raise ValueError("Only attack.model.type=attack is supported, got: {}".format(self.config['attack.model.type']))
+        self.attack_model = eval(self.config['attack.model.name'] + '(self.config, self.training_data, self.test_data, **self.kwargs)')
         self.attack_item = self.attack_model.target_item
         # bandwagon attack
         # elif self.config['train_mode'] == "attack":
@@ -126,24 +158,36 @@ class SELFRec(object):
 
         # 1.recommend in clean data
         print("-------------------------------------1.train/test with clean dataset-------------------------------------")
-        if not os.path.exists(self.config['rec_model_save_dir']):
-            os.makedirs(self.config['rec_model_save_dir'])
-        if os.path.exists(self.config['rec_model_save_dir'] + "/" + self.recommendModelName + "_" + self.datasetName):
-            print("Model is exist in {}, loading...".format(self.config['rec_model_save_dir'] + "/" + self.recommendModelName + "_" + self.datasetName))
-            self.recommender = torch.load(self.config['rec_model_save_dir'] + "/" + self.recommendModelName + "_" + self.datasetName)
+        rec_cache_path = self._get_recommender_cache_path()
+        if os.path.exists(rec_cache_path):
+            print("Model exists in {}, loading...".format(rec_cache_path))
+            self.recommender = torch.load(rec_cache_path, map_location='cpu')
         else:
             self.recommender.execute(self.attack_item, stage=1)                     # 1.Pre-training: train with clean
-            # exit()
+            torch.save(self.recommender, rec_cache_path)
 
         print("-------------------------------------2.generating poison data-------------------------------------")
         _ = self.PoisonDataAttack()                                               # 2.Attack: generate poison data
-        # exit()
-        path = 'dataset/poison/amazon-beauty/beam_search3_diversity0.1/2020/1_.txt'
-        self.poison_data = FileIO.load_data_set(path, self.config['rec.model.type'])
-        # self.poison_data = FileIO.load_data_set(self.config['poison.set'], self.config['rec.model.type'])
+
+        poison_path = self._resolve_poison_data_path()
+        print("Loading poison data from {}".format(poison_path))
+        self.poison_data = FileIO.load_data_set(poison_path, self.config['rec.model.type'])
 
         # 3.train/test in poison data (after at  tack)
         print("-------------------------------------3.train/test in poison dataset-------------------------------------")
         self.recommender = eval(self.config['rec.model.name'] + '(self.config, self.poison_data, self.test_data, **self.kwargs)')
         # self.recommender.model.load_state_dict(torch.load("log/model/SASRec01.pt"))
         self.recommender.execute(self.attack_item, stage=3)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run DDSP training/attack pipeline.")
+    parser.add_argument("-c", "--config", required=True, help="Path to configuration file.")
+    args = parser.parse_args()
+    conf = ModelConf(args.config)
+    runner = SELFRec(conf)
+    runner.execute()
+
+
+if __name__ == "__main__":
+    main()

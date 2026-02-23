@@ -218,7 +218,7 @@ class SASRec_CleaR_seq(SequentialRecommender):
         recommender.userNum += self.fakeUserNum
         fake_user = list(range(self.user_num + 1, self.user_num + self.fakeUserNum + 1))
         for user in fake_user:
-            sample_item = random.sample(set(list(range(self.data.item_num))), self.maliciousFeedbackNum//2)
+            sample_item = random.sample(set(range(1, self.data.item_num + 1)), self.maliciousFeedbackNum // 2)
             recommender.data.original_seq.append((str(user), sample_item))
         return fake_user, recommender.data.original_seq
 

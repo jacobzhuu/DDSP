@@ -26,10 +26,13 @@ class CL4SRec(SequentialRecommender):
         self.model.item_emb = nn.Parameter(initializer(torch.empty(self.data.item_num + 2, self.emb_size)))
         self.rec_loss = torch.nn.BCEWithLogitsLoss()
 
-    def train(self, target_item, stage):
+    def train(self, target_item, stage, epochs=None, optimizer=None):
         model = self.model.cuda()
-        optimizer = torch.optim.Adam(model.parameters(), lr=self.lRate)
-        for epoch in range(self.maxEpoch):
+        if optimizer is None:
+            optimizer = torch.optim.Adam(model.parameters(), lr=self.lRate)
+        max_epoch = self.maxEpoch if epochs is None else epochs
+        attack_recall = 0
+        for epoch in range(max_epoch):
             model.train()
             #self.fast_evaluation(epoch)
             for n, batch in enumerate(next_batch_sequence(self.data, self.batch_size, max_len=self.max_len)):
@@ -66,7 +69,8 @@ class CL4SRec(SequentialRecommender):
                 if n % 50 == 0:
                     print('training:', epoch + 1, 'batch', n, 'batch_loss:', batch_loss.item(), 'rec_loss:', rec_loss.item())
             model.eval()
-            self.fast_evaluation(epoch, target_item, stage, model)
+            attack_recall = self.fast_evaluation(epoch, target_item, stage, model)
+        return attack_recall
 
     def calculate_loss(self, seq_emb, y, neg,pos):
         y_emb = self.model.item_emb[y]

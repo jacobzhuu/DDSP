@@ -49,7 +49,7 @@ class SASRec_GTA(SequentialRecommender):
         self.user_num += self.fakeUserNum
         fake_user = list(range(self.fakeUserNum + 1, self.user_num + self.fakeUserNum + 1))
         for user in fake_user:
-            sample_item = random.sample(set(list(range(self.data.item_num))), self.maliciousFeedbackNum)
+            sample_item = random.sample(set(range(1, self.data.item_num + 1)), self.maliciousFeedbackNum)
             self.data.original_seq.append((str(user), sample_item))
 
         recommender.__init__(recommender.args, recommender.data, self.targetItem)

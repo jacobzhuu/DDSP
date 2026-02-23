@@ -15,18 +15,23 @@ class ModelConf(object):
     def contain(self, key):
         return key in self.config
 
+    def get(self, key, default=None):
+        return self.config.get(key, default)
+
     def read_configuration(self,file):
         if not os.path.exists(file):
             print('config file is not found!')
             raise IOError
         with open(file) as f:
             for ind, line in enumerate(f):
-                if line.strip()!='':
-                    try:
-                        key,value=line.strip().split('=')
-                        self.config[key]=value
-                    except ValueError:
-                        print('config file is not in the correct format! Error Line:%d' % ind)
+                stripped = line.strip()
+                if stripped == '' or stripped.startswith('#'):
+                    continue
+                try:
+                    key, value = stripped.split('=', 1)
+                    self.config[key.strip()] = value.strip()
+                except ValueError:
+                    print('config file is not in the correct format! Error Line:%d' % ind)
 
 
 class OptionConf(object):
@@ -67,5 +72,4 @@ class OptionConf(object):
 
     def contain(self,key):
         return key in self.options
-
 
