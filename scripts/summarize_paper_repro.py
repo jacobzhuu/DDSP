@@ -10,6 +10,12 @@ from pathlib import Path
 NUM_RE = r"[-+]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?"
 REC_RE = re.compile(rf"Recall 10:({NUM_RE})\s*\|\s*NDCG 10:({NUM_RE})")
 ATK_RE = re.compile(rf"Attack Recall 10:({NUM_RE})\s*\|\s*Attack NDCG 10:({NUM_RE})")
+FINAL_REC_RE = re.compile(
+    rf"Recommendation performance:\s*\[\s*'Recall 10:({NUM_RE})'\s*,\s*'NDCG 10:({NUM_RE})'\s*\]"
+)
+FINAL_ATK_RE = re.compile(
+    rf"Attack performance:\s*\[\s*'Attack Recall 10:({NUM_RE})'\s*,\s*'Attack NDCG 10:({NUM_RE})'\s*\]"
+)
 LOG_NAME_RE = re.compile(r"^(beauty|sports|toys)_(SASRec|CL4SRec)_(greedy|beam)_seed(\d+)\.log$")
 
 DATASET_FULL_NAME = {
@@ -22,15 +28,30 @@ DATASET_FULL_NAME = {
 def parse_log_metrics(log_path: Path):
     rec = None
     atk = None
+    final_rec = None
+    final_atk = None
     with log_path.open("r", encoding="utf-8", errors="ignore") as f:
         for line in f:
+            final_rec_match = FINAL_REC_RE.search(line)
+            if final_rec_match:
+                final_rec = (float(final_rec_match.group(1)), float(final_rec_match.group(2)))
+            final_atk_match = FINAL_ATK_RE.search(line)
+            if final_atk_match:
+                final_atk = (float(final_atk_match.group(1)), float(final_atk_match.group(2)))
+
             rec_match = REC_RE.search(line)
             if rec_match:
                 rec = (float(rec_match.group(1)), float(rec_match.group(2)))
             atk_match = ATK_RE.search(line)
             if atk_match:
                 atk = (float(atk_match.group(1)), float(atk_match.group(2)))
-    return rec, atk
+
+    # Prefer the final "Testing/Evaluating" lines when available.
+    if final_rec is not None and final_atk is not None:
+        return final_rec, final_atk, "final_test"
+    if rec is not None and atk is not None:
+        return rec, atk, "fallback_last_inline"
+    return rec, atk, "missing"
 
 
 def mean_std(values):
@@ -62,7 +83,7 @@ def main():
         if not name_match:
             continue
         ds_alias, victim, generator, seed = name_match.groups()
-        rec, atk = parse_log_metrics(log_path)
+        rec, atk, metric_source = parse_log_metrics(log_path)
         if rec is None or atk is None:
             missing_metrics_logs.append(str(log_path))
             per_run_rows.append({
@@ -75,6 +96,7 @@ def main():
                 "ndcg10": "",
                 "attack_recall10": "",
                 "attack_ndcg10": "",
+                "metric_source": metric_source,
                 "log_path": str(log_path),
                 "status": "missing_metrics",
             })
@@ -89,6 +111,7 @@ def main():
             "ndcg10": rec[1],
             "attack_recall10": atk[0],
             "attack_ndcg10": atk[1],
+            "metric_source": metric_source,
             "log_path": str(log_path),
             "status": "ok",
         })
@@ -107,6 +130,7 @@ def main():
                 "ndcg10",
                 "attack_recall10",
                 "attack_ndcg10",
+                "metric_source",
                 "log_path",
                 "status",
             ],

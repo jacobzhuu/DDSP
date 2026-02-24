@@ -1,0 +1,952 @@
+Reading data and preprocessing...
+target item [5089]
+-------------------------------------1.train/test with clean dataset-------------------------------------
+Model: SASRec
+Training Set: /home/zhuzy/projects/DDSP/dataset/amazon-beauty/train.txt
+Test Set: /home/zhuzy/projects/DDSP/dataset/amazon-beauty/test.txt
+Embedding Dimension: 64
+Maximum Epoch: 70
+Learning Rate: 0.001
+Batch Size: 256
+Regularization Parameter: 0.0001
+Specific parameters: n_blocks:2  drop_rate:0.2  n_heads:2  
+Training Set Size: (sequence number: 22363, item number 12101)
+================================================================================
+Initializing and building model...
+Training Model...
+training: 1 batch 0 rec_loss: 1.3884145021438599
+training: 1 batch 50 rec_loss: 1.2678998708724976
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 1, Recall 10:0.01409  |  NDCG 10:0.00635
+Attack Epoch: 1, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 1, Recall 10:0.01409 | NDCG 10:0.00635 | 
+*Best Attack Performance* 
+Epoch: 1, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 2 batch 0 rec_loss: 1.175101399421692
+training: 2 batch 50 rec_loss: 1.0874075889587402
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 2, Recall 10:0.01614  |  NDCG 10:0.00811
+Attack Epoch: 2, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 2, Recall 10:0.01614 | NDCG 10:0.00811 | 
+*Best Attack Performance* 
+Epoch: 2, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 3 batch 0 rec_loss: 1.0808087587356567
+training: 3 batch 50 rec_loss: 1.0028901100158691
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 3, Recall 10:0.0169  |  NDCG 10:0.00852
+Attack Epoch: 3, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 3, Recall 10:0.0169 | NDCG 10:0.00852 | 
+*Best Attack Performance* 
+Epoch: 3, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 4 batch 0 rec_loss: 0.9808856248855591
+training: 4 batch 50 rec_loss: 1.0139095783233643
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 4, Recall 10:0.02379  |  NDCG 10:0.01164
+Attack Epoch: 4, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 4, Recall 10:0.02379 | NDCG 10:0.01164 | 
+*Best Attack Performance* 
+Epoch: 4, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 5 batch 0 rec_loss: 0.9325598478317261
+training: 5 batch 50 rec_loss: 0.8905976414680481
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 5, Recall 10:0.02844  |  NDCG 10:0.01426
+Attack Epoch: 5, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 5, Recall 10:0.02844 | NDCG 10:0.01426 | 
+*Best Attack Performance* 
+Epoch: 5, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 6 batch 0 rec_loss: 0.8357707262039185
+training: 6 batch 50 rec_loss: 0.8592403531074524
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 6, Recall 10:0.03211  |  NDCG 10:0.01574
+Attack Epoch: 6, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 6, Recall 10:0.03211 | NDCG 10:0.01574 | 
+*Best Attack Performance* 
+Epoch: 6, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 7 batch 0 rec_loss: 0.7674155235290527
+training: 7 batch 50 rec_loss: 0.8196280598640442
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 7, Recall 10:0.03421  |  NDCG 10:0.01706
+Attack Epoch: 7, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 7, Recall 10:0.03421 | NDCG 10:0.01706 | 
+*Best Attack Performance* 
+Epoch: 7, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 8 batch 0 rec_loss: 0.7626273036003113
+training: 8 batch 50 rec_loss: 0.7183113098144531
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 8, Recall 10:0.03421  |  NDCG 10:0.01732
+Attack Epoch: 8, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 8, Recall 10:0.03421 | NDCG 10:0.01732 | 
+*Best Attack Performance* 
+Epoch: 8, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 9 batch 0 rec_loss: 0.7049407958984375
+training: 9 batch 50 rec_loss: 0.6761975288391113
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 9, Recall 10:0.03725  |  NDCG 10:0.01866
+Attack Epoch: 9, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 9, Recall 10:0.03725 | NDCG 10:0.01866 | 
+*Best Attack Performance* 
+Epoch: 9, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 10 batch 0 rec_loss: 0.6489154100418091
+training: 10 batch 50 rec_loss: 0.655714750289917
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 10, Recall 10:0.04163  |  NDCG 10:0.02062
+Attack Epoch: 10, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 10, Recall 10:0.04163 | NDCG 10:0.02062 | 
+*Best Attack Performance* 
+Epoch: 10, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 11 batch 0 rec_loss: 0.5924360752105713
+training: 11 batch 50 rec_loss: 0.6012495160102844
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 11, Recall 10:0.04333  |  NDCG 10:0.02215
+Attack Epoch: 11, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 11, Recall 10:0.04333 | NDCG 10:0.02215 | 
+*Best Attack Performance* 
+Epoch: 11, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 12 batch 0 rec_loss: 0.5716031789779663
+training: 12 batch 50 rec_loss: 0.5911018252372742
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 12, Recall 10:0.04566  |  NDCG 10:0.02284
+Attack Epoch: 12, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 12, Recall 10:0.04566 | NDCG 10:0.02284 | 
+*Best Attack Performance* 
+Epoch: 12, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 13 batch 0 rec_loss: 0.5473628044128418
+training: 13 batch 50 rec_loss: 0.5309494733810425
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 13, Recall 10:0.04709  |  NDCG 10:0.02389
+Attack Epoch: 13, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 13, Recall 10:0.04709 | NDCG 10:0.02389 | 
+*Best Attack Performance* 
+Epoch: 13, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 14 batch 0 rec_loss: 0.527759313583374
+training: 14 batch 50 rec_loss: 0.5082725882530212
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 14, Recall 10:0.0499  |  NDCG 10:0.02476
+Attack Epoch: 14, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 14, Recall 10:0.0499 | NDCG 10:0.02476 | 
+*Best Attack Performance* 
+Epoch: 14, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 15 batch 0 rec_loss: 0.4900053143501282
+training: 15 batch 50 rec_loss: 0.4600842297077179
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 15, Recall 10:0.05084  |  NDCG 10:0.02561
+Attack Epoch: 15, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 15, Recall 10:0.05084 | NDCG 10:0.02561 | 
+*Best Attack Performance* 
+Epoch: 15, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 16 batch 0 rec_loss: 0.4449542462825775
+training: 16 batch 50 rec_loss: 0.47315850853919983
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 16, Recall 10:0.05187  |  NDCG 10:0.02641
+Attack Epoch: 16, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 16, Recall 10:0.05187 | NDCG 10:0.02641 | 
+*Best Attack Performance* 
+Epoch: 16, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 17 batch 0 rec_loss: 0.4057479202747345
+training: 17 batch 50 rec_loss: 0.42309263348579407
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 17, Recall 10:0.05187  |  NDCG 10:0.0263
+Attack Epoch: 17, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 16, Recall 10:0.05187 | NDCG 10:0.02641 | 
+*Best Attack Performance* 
+Epoch: 17, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 18 batch 0 rec_loss: 0.3993859589099884
+training: 18 batch 50 rec_loss: 0.4054120182991028
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 18, Recall 10:0.05089  |  NDCG 10:0.02486
+Attack Epoch: 18, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 16, Recall 10:0.05187 | NDCG 10:0.02641 | 
+*Best Attack Performance* 
+Epoch: 18, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 19 batch 0 rec_loss: 0.39454013109207153
+training: 19 batch 50 rec_loss: 0.41209083795547485
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 19, Recall 10:0.05107  |  NDCG 10:0.02637
+Attack Epoch: 19, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 16, Recall 10:0.05187 | NDCG 10:0.02641 | 
+*Best Attack Performance* 
+Epoch: 19, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 20 batch 0 rec_loss: 0.3605981171131134
+training: 20 batch 50 rec_loss: 0.4111240804195404
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 20, Recall 10:0.05344  |  NDCG 10:0.02723
+Attack Epoch: 20, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 20, Recall 10:0.05344 | NDCG 10:0.02723 | 
+*Best Attack Performance* 
+Epoch: 20, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 21 batch 0 rec_loss: 0.3371734619140625
+training: 21 batch 50 rec_loss: 0.3775477707386017
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 21, Recall 10:0.05321  |  NDCG 10:0.02708
+Attack Epoch: 21, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 20, Recall 10:0.05344 | NDCG 10:0.02723 | 
+*Best Attack Performance* 
+Epoch: 21, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 22 batch 0 rec_loss: 0.33099666237831116
+training: 22 batch 50 rec_loss: 0.34040045738220215
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 22, Recall 10:0.05724  |  NDCG 10:0.03024
+Attack Epoch: 22, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 22, Recall 10:0.05724 | NDCG 10:0.03024 | 
+*Best Attack Performance* 
+Epoch: 22, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 23 batch 0 rec_loss: 0.357073575258255
+training: 23 batch 50 rec_loss: 0.33384692668914795
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 23, Recall 10:0.05438  |  NDCG 10:0.02839
+Attack Epoch: 23, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 22, Recall 10:0.05724 | NDCG 10:0.03024 | 
+*Best Attack Performance* 
+Epoch: 23, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 24 batch 0 rec_loss: 0.3183651268482208
+training: 24 batch 50 rec_loss: 0.33741897344589233
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 24, Recall 10:0.05777  |  NDCG 10:0.02971
+Attack Epoch: 24, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 22, Recall 10:0.05724 | NDCG 10:0.03024 | 
+*Best Attack Performance* 
+Epoch: 24, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 25 batch 0 rec_loss: 0.29489991068840027
+training: 25 batch 50 rec_loss: 0.35342761874198914
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 25, Recall 10:0.05853  |  NDCG 10:0.03031
+Attack Epoch: 25, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 25, Recall 10:0.05853 | NDCG 10:0.03031 | 
+*Best Attack Performance* 
+Epoch: 25, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 26 batch 0 rec_loss: 0.3348729610443115
+training: 26 batch 50 rec_loss: 0.31305572390556335
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 26, Recall 10:0.05724  |  NDCG 10:0.02948
+Attack Epoch: 26, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 25, Recall 10:0.05853 | NDCG 10:0.03031 | 
+*Best Attack Performance* 
+Epoch: 26, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 27 batch 0 rec_loss: 0.29323044419288635
+training: 27 batch 50 rec_loss: 0.28256696462631226
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 27, Recall 10:0.06041  |  NDCG 10:0.03169
+Attack Epoch: 27, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 27, Recall 10:0.06041 | NDCG 10:0.03169 | 
+*Best Attack Performance* 
+Epoch: 27, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 28 batch 0 rec_loss: 0.28246307373046875
+training: 28 batch 50 rec_loss: 0.3202359676361084
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 28, Recall 10:0.06162  |  NDCG 10:0.03244
+Attack Epoch: 28, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 28, Recall 10:0.06162 | NDCG 10:0.03244 | 
+*Best Attack Performance* 
+Epoch: 28, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 29 batch 0 rec_loss: 0.2930624783039093
+training: 29 batch 50 rec_loss: 0.31511399149894714
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 29, Recall 10:0.05661  |  NDCG 10:0.03036
+Attack Epoch: 29, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 28, Recall 10:0.06162 | NDCG 10:0.03244 | 
+*Best Attack Performance* 
+Epoch: 29, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 30 batch 0 rec_loss: 0.2959105372428894
+training: 30 batch 50 rec_loss: 0.29450416564941406
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 30, Recall 10:0.05786  |  NDCG 10:0.03066
+Attack Epoch: 30, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 28, Recall 10:0.06162 | NDCG 10:0.03244 | 
+*Best Attack Performance* 
+Epoch: 30, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 31 batch 0 rec_loss: 0.2808120846748352
+training: 31 batch 50 rec_loss: 0.2762269675731659
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 31, Recall 10:0.0576  |  NDCG 10:0.03005
+Attack Epoch: 31, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 28, Recall 10:0.06162 | NDCG 10:0.03244 | 
+*Best Attack Performance* 
+Epoch: 31, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 32 batch 0 rec_loss: 0.258150190114975
+training: 32 batch 50 rec_loss: 0.2622646987438202
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 32, Recall 10:0.06059  |  NDCG 10:0.03269
+Attack Epoch: 32, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 28, Recall 10:0.06162 | NDCG 10:0.03244 | 
+*Best Attack Performance* 
+Epoch: 32, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 33 batch 0 rec_loss: 0.24763670563697815
+training: 33 batch 50 rec_loss: 0.2926156520843506
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 33, Recall 10:0.06225  |  NDCG 10:0.03275
+Attack Epoch: 33, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 33, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 34 batch 0 rec_loss: 0.2564087212085724
+training: 34 batch 50 rec_loss: 0.28128862380981445
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 34, Recall 10:0.05979  |  NDCG 10:0.03223
+Attack Epoch: 34, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 34, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 35 batch 0 rec_loss: 0.2570139467716217
+training: 35 batch 50 rec_loss: 0.2528979480266571
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 35, Recall 10:0.06077  |  NDCG 10:0.03227
+Attack Epoch: 35, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 35, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 36 batch 0 rec_loss: 0.23626603186130524
+training: 36 batch 50 rec_loss: 0.22915863990783691
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 36, Recall 10:0.05952  |  NDCG 10:0.03163
+Attack Epoch: 36, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 36, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 37 batch 0 rec_loss: 0.26919201016426086
+training: 37 batch 50 rec_loss: 0.26555222272872925
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 37, Recall 10:0.06001  |  NDCG 10:0.03184
+Attack Epoch: 37, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 37, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 38 batch 0 rec_loss: 0.2273082733154297
+training: 38 batch 50 rec_loss: 0.2635933756828308
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 38, Recall 10:0.06225  |  NDCG 10:0.03203
+Attack Epoch: 38, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 38, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 39 batch 0 rec_loss: 0.25803229212760925
+training: 39 batch 50 rec_loss: 0.250694215297699
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 39, Recall 10:0.06122  |  NDCG 10:0.03142
+Attack Epoch: 39, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 39, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 40 batch 0 rec_loss: 0.21840329468250275
+training: 40 batch 50 rec_loss: 0.25540533661842346
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 40, Recall 10:0.05947  |  NDCG 10:0.03099
+Attack Epoch: 40, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 40, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 41 batch 0 rec_loss: 0.24679262936115265
+training: 41 batch 50 rec_loss: 0.2476988434791565
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 41, Recall 10:0.06001  |  NDCG 10:0.03125
+Attack Epoch: 41, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 41, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 42 batch 0 rec_loss: 0.21226441860198975
+training: 42 batch 50 rec_loss: 0.2411385178565979
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 42, Recall 10:0.05988  |  NDCG 10:0.03144
+Attack Epoch: 42, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 42, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 43 batch 0 rec_loss: 0.22853519022464752
+training: 43 batch 50 rec_loss: 0.23145492374897003
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 43, Recall 10:0.06193  |  NDCG 10:0.03207
+Attack Epoch: 43, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 43, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 44 batch 0 rec_loss: 0.21303099393844604
+training: 44 batch 50 rec_loss: 0.23718447983264923
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 44, Recall 10:0.06126  |  NDCG 10:0.03151
+Attack Epoch: 44, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 44, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 45 batch 0 rec_loss: 0.22451825439929962
+training: 45 batch 50 rec_loss: 0.2204640656709671
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 45, Recall 10:0.06211  |  NDCG 10:0.03194
+Attack Epoch: 45, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 45, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 46 batch 0 rec_loss: 0.21016056835651398
+training: 46 batch 50 rec_loss: 0.24909533560276031
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 46, Recall 10:0.06175  |  NDCG 10:0.03246
+Attack Epoch: 46, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 33, Recall 10:0.06225 | NDCG 10:0.03275 | 
+*Best Attack Performance* 
+Epoch: 46, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 47 batch 0 rec_loss: 0.2419692873954773
+training: 47 batch 50 rec_loss: 0.24671396613121033
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 47, Recall 10:0.0626  |  NDCG 10:0.03297
+Attack Epoch: 47, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 47, Recall 10:0.0626 | NDCG 10:0.03297 | 
+*Best Attack Performance* 
+Epoch: 47, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 48 batch 0 rec_loss: 0.2009151577949524
+training: 48 batch 50 rec_loss: 0.23695772886276245
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 48, Recall 10:0.06234  |  NDCG 10:0.03241
+Attack Epoch: 48, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 47, Recall 10:0.0626 | NDCG 10:0.03297 | 
+*Best Attack Performance* 
+Epoch: 48, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 49 batch 0 rec_loss: 0.21810036897659302
+training: 49 batch 50 rec_loss: 0.22511129081249237
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 49, Recall 10:0.05929  |  NDCG 10:0.03116
+Attack Epoch: 49, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 47, Recall 10:0.0626 | NDCG 10:0.03297 | 
+*Best Attack Performance* 
+Epoch: 49, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 50 batch 0 rec_loss: 0.22269141674041748
+training: 50 batch 50 rec_loss: 0.26169517636299133
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 50, Recall 10:0.06059  |  NDCG 10:0.03204
+Attack Epoch: 50, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 47, Recall 10:0.0626 | NDCG 10:0.03297 | 
+*Best Attack Performance* 
+Epoch: 50, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 51 batch 0 rec_loss: 0.21748673915863037
+training: 51 batch 50 rec_loss: 0.2351817935705185
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 51, Recall 10:0.06162  |  NDCG 10:0.03238
+Attack Epoch: 51, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 47, Recall 10:0.0626 | NDCG 10:0.03297 | 
+*Best Attack Performance* 
+Epoch: 51, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 52 batch 0 rec_loss: 0.2092255800962448
+training: 52 batch 50 rec_loss: 0.26095065474510193
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 52, Recall 10:0.06059  |  NDCG 10:0.03172
+Attack Epoch: 52, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 47, Recall 10:0.0626 | NDCG 10:0.03297 | 
+*Best Attack Performance* 
+Epoch: 52, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 53 batch 0 rec_loss: 0.22730574011802673
+training: 53 batch 50 rec_loss: 0.20285287499427795
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 53, Recall 10:0.06354  |  NDCG 10:0.03337
+Attack Epoch: 53, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 53, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 54 batch 0 rec_loss: 0.21435782313346863
+training: 54 batch 50 rec_loss: 0.2207508087158203
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 54, Recall 10:0.05925  |  NDCG 10:0.03099
+Attack Epoch: 54, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 54, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 55 batch 0 rec_loss: 0.19848859310150146
+training: 55 batch 50 rec_loss: 0.20503978431224823
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 55, Recall 10:0.06247  |  NDCG 10:0.03229
+Attack Epoch: 55, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 55, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 56 batch 0 rec_loss: 0.2134462296962738
+training: 56 batch 50 rec_loss: 0.2204839438199997
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 56, Recall 10:0.06077  |  NDCG 10:0.03123
+Attack Epoch: 56, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 56, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 57 batch 0 rec_loss: 0.17897163331508636
+training: 57 batch 50 rec_loss: 0.20954538881778717
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 57, Recall 10:0.05867  |  NDCG 10:0.03078
+Attack Epoch: 57, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 57, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 58 batch 0 rec_loss: 0.20662003755569458
+training: 58 batch 50 rec_loss: 0.22078019380569458
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 58, Recall 10:0.05943  |  NDCG 10:0.03107
+Attack Epoch: 58, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 58, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 59 batch 0 rec_loss: 0.23262159526348114
+training: 59 batch 50 rec_loss: 0.23106108605861664
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 59, Recall 10:0.06269  |  NDCG 10:0.03258
+Attack Epoch: 59, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 59, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 60 batch 0 rec_loss: 0.19492462277412415
+training: 60 batch 50 rec_loss: 0.20753635466098785
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 60, Recall 10:0.06055  |  NDCG 10:0.031
+Attack Epoch: 60, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 60, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 61 batch 0 rec_loss: 0.20006142556667328
+training: 61 batch 50 rec_loss: 0.21082663536071777
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 61, Recall 10:0.06247  |  NDCG 10:0.03269
+Attack Epoch: 61, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 61, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 62 batch 0 rec_loss: 0.19861826300621033
+training: 62 batch 50 rec_loss: 0.20508216321468353
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 62, Recall 10:0.06122  |  NDCG 10:0.03193
+Attack Epoch: 62, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 62, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 63 batch 0 rec_loss: 0.19523422420024872
+training: 63 batch 50 rec_loss: 0.23198683559894562
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 63, Recall 10:0.06332  |  NDCG 10:0.03244
+Attack Epoch: 63, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 63, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 64 batch 0 rec_loss: 0.1882050633430481
+training: 64 batch 50 rec_loss: 0.19959329068660736
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 64, Recall 10:0.06108  |  NDCG 10:0.03141
+Attack Epoch: 64, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 64, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 65 batch 0 rec_loss: 0.21805192530155182
+training: 65 batch 50 rec_loss: 0.18237470090389252
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 65, Recall 10:0.06323  |  NDCG 10:0.03265
+Attack Epoch: 65, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 53, Recall 10:0.06354 | NDCG 10:0.03337 | 
+*Best Attack Performance* 
+Epoch: 65, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 66 batch 0 rec_loss: 0.19478487968444824
+training: 66 batch 50 rec_loss: 0.1974669247865677
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%----------------------------Model saved----------------------------!
+------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 66, Recall 10:0.06426  |  NDCG 10:0.03352
+Attack Epoch: 66, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 66, Recall 10:0.06426 | NDCG 10:0.03352 | 
+*Best Attack Performance* 
+Epoch: 66, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 67 batch 0 rec_loss: 0.19612492620944977
+training: 67 batch 50 rec_loss: 0.20089265704154968
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 67, Recall 10:0.0639  |  NDCG 10:0.03343
+Attack Epoch: 67, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 66, Recall 10:0.06426 | NDCG 10:0.03352 | 
+*Best Attack Performance* 
+Epoch: 67, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 68 batch 0 rec_loss: 0.2145649790763855
+training: 68 batch 50 rec_loss: 0.2098686397075653
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 68, Recall 10:0.06399  |  NDCG 10:0.03386
+Attack Epoch: 68, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 66, Recall 10:0.06426 | NDCG 10:0.03352 | 
+*Best Attack Performance* 
+Epoch: 68, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 69 batch 0 rec_loss: 0.18730705976486206
+training: 69 batch 50 rec_loss: 0.19463926553726196
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 69, Recall 10:0.06368  |  NDCG 10:0.0333
+Attack Epoch: 69, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 66, Recall 10:0.06426 | NDCG 10:0.03352 | 
+*Best Attack Performance* 
+Epoch: 69, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+training: 70 batch 0 rec_loss: 0.19033433496952057
+training: 70 batch 50 rec_loss: 0.1811531037092209
+Evaluating the model...
+Progress: [                                                  ]0%Progress: [++++++++++++++++++++++++++++++++++++++++++++++++++]100%------------------------------------------------------------------------------------------------------------------------
+Real-Time Ranking Performance  (Top-10 Item Recommendation)
+*Current Performance*
+Epoch: 70, Recall 10:0.0631  |  NDCG 10:0.03307
+Attack Epoch: 70, Attack Recall 10:0.0  |  Attack NDCG 10:0.0
+*Best Performance* 
+Epoch: 66, Recall 10:0.06426 | NDCG 10:0.03352 | 
+*Best Attack Performance* 
+Epoch: 70, Attack Recall 10:0.0 | Attack NDCG 10:0.0 | 
+------------------------------------------------------------------------------------------------------------------------
+Testing...

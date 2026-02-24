@@ -1,0 +1,2 @@
+dataset,victim,generator,seed,config_path,log_path,status
+beauty,SASRec,beam,2020,/home/zhuzy/projects/DDSP/runs/ddspb_beauty_sasrec_s1/configs/beauty_SASRec_beam_seed2020.conf,/home/zhuzy/projects/DDSP/runs/ddspb_beauty_sasrec_s1/logs/beauty_SASRec_beam_seed2020.log,finished

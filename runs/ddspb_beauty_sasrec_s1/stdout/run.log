@@ -1,0 +1,5 @@
+[2026-02-23 17:04:59] RUN_DIR=/home/zhuzy/projects/DDSP/runs/ddspb_beauty_sasrec_s1
+[2026-02-23 17:04:59] DATASETS=beauty VICTIMS=SASRec SEEDS=2020 GENERATOR=beam
+[2026-02-23 17:04:59] START beauty_SASRec_beam_seed2020
+[2026-02-23 17:58:40] END   beauty_SASRec_beam_seed2020
+[2026-02-23 17:58:40] DONE. Results saved to /home/zhuzy/projects/DDSP/runs/ddspb_beauty_sasrec_s1/results

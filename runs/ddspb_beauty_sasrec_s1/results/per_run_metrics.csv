@@ -1,0 +1,2 @@
+dataset,dataset_alias,victim,generator,seed,recall10,ndcg10,attack_recall10,attack_ndcg10,metric_source,log_path,status
+amazon-beauty,beauty,SASRec,beam,2020,0.06149,0.03239,0.042928050798193444,0.02398736023734542,final_test,/home/zhuzy/projects/DDSP/runs/ddspb_beauty_sasrec_s1/logs/beauty_SASRec_beam_seed2020.log,ok

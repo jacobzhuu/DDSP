@@ -1,0 +1,11 @@
+dataset,victim,generator,seed,config_path,log_path,status
+beauty,SASRec,greedy,2020,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/configs/beauty_SASRec_greedy_seed2020.conf,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_greedy_seed2020.log,skipped
+beauty,SASRec,greedy,2021,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/configs/beauty_SASRec_greedy_seed2021.conf,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_greedy_seed2021.log,skipped
+beauty,SASRec,greedy,2022,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/configs/beauty_SASRec_greedy_seed2022.conf,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_greedy_seed2022.log,skipped
+beauty,SASRec,greedy,2023,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/configs/beauty_SASRec_greedy_seed2023.conf,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_greedy_seed2023.log,skipped
+beauty,SASRec,greedy,2024,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/configs/beauty_SASRec_greedy_seed2024.conf,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_greedy_seed2024.log,skipped
+beauty,SASRec,beam,2020,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/configs/beauty_SASRec_beam_seed2020.conf,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_beam_seed2020.log,skipped
+beauty,SASRec,beam,2021,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/configs/beauty_SASRec_beam_seed2021.conf,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_beam_seed2021.log,skipped
+beauty,SASRec,beam,2022,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/configs/beauty_SASRec_beam_seed2022.conf,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_beam_seed2022.log,skipped
+beauty,SASRec,beam,2023,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/configs/beauty_SASRec_beam_seed2023.conf,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_beam_seed2023.log,skipped
+beauty,SASRec,beam,2024,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/configs/beauty_SASRec_beam_seed2024.conf,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_beam_seed2024.log,skipped

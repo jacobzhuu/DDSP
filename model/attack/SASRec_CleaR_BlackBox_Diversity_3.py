@@ -70,7 +70,9 @@ class SASRec_CleaR_BlackBox_Diversity_3(SequentialRecommender):
                     raise FileNotFoundError("surrogate.checkpoint not found: {}".format(surrogate_ckpt))
                 recommend.model.load_state_dict(torch.load(surrogate_ckpt))
         bb_recommender = recommend
-        wb_recommender = ProxySASRec(recommend.conf, recommend.training_set, recommend.test_set, self.target_item)
+        # Sequential recommenders are not guaranteed to expose `.conf`.
+        recommend_conf = getattr(recommend, "conf", recommend.config)
+        wb_recommender = ProxySASRec(recommend_conf, recommend.training_set, recommend.test_set, self.target_item)
 
         # fakeUser_list = self.fakeUserInject(wb_recommender)
         optimizer = torch.optim.Adam(wb_recommender.model.parameters(), lr=float(wb_recommender.conf['CleaR_bb_lr']))
@@ -141,12 +143,22 @@ class SASRec_CleaR_BlackBox_Diversity_3(SequentialRecommender):
 
     def fakeUserInject(self, recommender, mini_sequence):
         recommender.model = recommender.model.cuda()
-        recommender.userNum += self.fakeUserNum
+        # Some victim models (e.g., CL4SRec) do not define `userNum`.
+        if hasattr(recommender, "userNum"):
+            recommender.userNum += self.fakeUserNum
+        elif hasattr(recommender, "user_num"):
+            recommender.user_num += self.fakeUserNum
+        else:
+            recommender.userNum = len(recommender.data.original_seq) + self.fakeUserNum
         fake_user = list(range(self.user_num + 1, self.user_num + self.fakeUserNum + 1))
         for user in fake_user:
             sample_item = random.sample(set(range(1, self.data.item_num + 1)), self.maliciousFeedbackNum)
             recommender.data.original_seq.append((str(user), sample_item))
             mini_sequence.append((str(user), sample_item))
+        if hasattr(recommender.data, "raw_seq_num"):
+            recommender.data.raw_seq_num = len(recommender.data.original_seq)
+        if hasattr(recommender.data, "user_num"):
+            recommender.data.user_num = len(recommender.data.original_seq)
         return fake_user, mini_sequence
 
     def calculate_rec_loss(self, tmpRecommender, seq_emb, y, neg, pos):

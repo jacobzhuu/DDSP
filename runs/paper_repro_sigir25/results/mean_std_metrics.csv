@@ -1,0 +1,4 @@
+dataset,victim,generator,n_runs,recall10_mean,recall10_std,ndcg10_mean,ndcg10_std,attack_recall10_mean,attack_recall10_std,attack_ndcg10_mean,attack_ndcg10_std
+amazon-beauty,CL4SRec,greedy,1,0.013100,0.000000,0.006020,0.000000,0.999866,0.000000,0.998958,0.000000
+amazon-beauty,SASRec,beam,5,0.061610,0.001348,0.032540,0.000676,0.027286,0.014447,0.014617,0.008013
+amazon-beauty,SASRec,greedy,5,0.061586,0.001176,0.031900,0.000796,0.000000,0.000000,0.000000,0.000000

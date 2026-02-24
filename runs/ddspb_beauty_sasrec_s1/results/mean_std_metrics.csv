@@ -1,0 +1,2 @@
+dataset,victim,generator,n_runs,recall10_mean,recall10_std,ndcg10_mean,ndcg10_std,attack_recall10_mean,attack_recall10_std,attack_ndcg10_mean,attack_ndcg10_std
+amazon-beauty,SASRec,beam,1,0.061490,0.000000,0.032390,0.000000,0.042928,0.000000,0.023987,0.000000

@@ -1,0 +1,12 @@
+dataset,dataset_alias,victim,generator,seed,recall10,ndcg10,attack_recall10,attack_ndcg10,metric_source,log_path,status
+amazon-beauty,beauty,CL4SRec,greedy,2020,0.0131,0.00602,0.9998658498412556,0.9989581512519077,fallback_last_inline,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_CL4SRec_greedy_seed2020.log,ok
+amazon-beauty,beauty,SASRec,beam,2020,0.06292,0.03336,0.01100031301703707,0.006430046798583715,final_test,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_beam_seed2020.log,ok
+amazon-beauty,beauty,SASRec,beam,2021,0.06108,0.03236,0.02173232571658543,0.010648522612066069,final_test,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_beam_seed2021.log,ok
+amazon-beauty,beauty,SASRec,beam,2022,0.06318,0.03292,0.02052497428788624,0.01097220121205529,final_test,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_beam_seed2022.log,ok
+amazon-beauty,beauty,SASRec,beam,2023,0.06028,0.03155,0.04807047355006037,0.026757928190879087,final_test,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_beam_seed2023.log,ok
+amazon-beauty,beauty,SASRec,beam,2024,0.06059,0.03251,0.03510262487143943,0.018276873379203362,final_test,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_beam_seed2024.log,ok
+amazon-beauty,beauty,SASRec,greedy,2020,0.05997,0.03152,0.0,0.0,final_test,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_greedy_seed2020.log,ok
+amazon-beauty,beauty,SASRec,greedy,2021,0.06149,0.03139,0.0,0.0,final_test,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_greedy_seed2021.log,ok
+amazon-beauty,beauty,SASRec,greedy,2022,0.06207,0.03301,0.0,0.0,final_test,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_greedy_seed2022.log,ok
+amazon-beauty,beauty,SASRec,greedy,2023,0.06122,0.03113,0.0,0.0,final_test,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_greedy_seed2023.log,ok
+amazon-beauty,beauty,SASRec,greedy,2024,0.06318,0.03245,0.0,0.0,final_test,/home/zhuzy/projects/DDSP/runs/paper_repro_sigir25/logs/beauty_SASRec_greedy_seed2024.log,ok

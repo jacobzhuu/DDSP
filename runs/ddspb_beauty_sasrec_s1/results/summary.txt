@@ -1,0 +1,6 @@
+Run directory: /home/zhuzy/projects/DDSP/runs/ddspb_beauty_sasrec_s1
+Per-run metrics: /home/zhuzy/projects/DDSP/runs/ddspb_beauty_sasrec_s1/results/per_run_metrics.csv
+Mean/std metrics: /home/zhuzy/projects/DDSP/runs/ddspb_beauty_sasrec_s1/results/mean_std_metrics.csv
+
+Completed grouped settings:
+- amazon-beauty | SASRec | beam | n=1
